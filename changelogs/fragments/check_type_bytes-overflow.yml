@@ -1,0 +1,4 @@
+bugfixes:
+  - module_utils - ``check_type_bytes`` and ``check_type_bits`` now raise the documented ``TypeError``
+    (instead of an uncaught ``OverflowError``) for numeric strings too large to represent,
+    such as a value with hundreds of digits or a large number with a ``Y`` unit.

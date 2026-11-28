@@ -525,7 +525,7 @@ def check_type_bytes(value):
     """
     try:
         return human_to_bytes(value)
-    except ValueError:
+    except (ArithmeticError, ValueError):
         raise TypeError('%s cannot be converted to a Byte value' % type(value))
 
 
@@ -538,7 +538,7 @@ def check_type_bits(value):
     """
     try:
         return human_to_bytes(value, isbits=True)
-    except ValueError:
+    except (ArithmeticError, ValueError):
         raise TypeError('%s cannot be converted to a Bit value' % type(value))
 
 
