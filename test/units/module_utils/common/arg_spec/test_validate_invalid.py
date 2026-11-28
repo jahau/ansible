@@ -61,6 +61,22 @@ INVALID_SPECS = [
         "unable to convert to bits: <class 'str'> cannot be converted to a Bit value",
     ),
     (
+        'overflow-bytes',
+        {'bytes': {'type': 'bytes'}},
+        {'bytes': '9' * 300 + 'Y'},
+        {'bytes': '9' * 300 + 'Y'},
+        set(),
+        "unable to convert to bytes: <class 'str'> cannot be converted to a Byte value",
+    ),
+    (
+        'overflow-bits',
+        {'bits': {'type': 'bits'}},
+        {'bits': '1' * 400},
+        {'bits': '1' * 400},
+        set(),
+        "unable to convert to bits: <class 'str'> cannot be converted to a Bit value",
+    ),
+    (
         'invalid-jsonargs',
         {'some_json': {'type': 'jsonarg'}},
         {'some_json': set()},
