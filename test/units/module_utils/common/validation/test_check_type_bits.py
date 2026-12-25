@@ -40,3 +40,13 @@ def test_check_type_bits_fail():
         with pytest.raises(TypeError) as e:
             check_type_bits(case)
         assert 'cannot be converted to a Bit value' in to_native(e.value)
+
+
+@pytest.mark.parametrize('value', (
+    '1' * 400,  # float() of this is inf, int(round(inf)) overflows
+    '1' * 400 + 'Kb',
+    '9' * 300 + 'Yb',  # finite number that overflows once the unit is applied
+))
+def test_check_type_bits_overflow(value):
+    with pytest.raises(TypeError, match='cannot be converted to a Bit value'):
+        check_type_bits(value)

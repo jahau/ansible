@@ -47,3 +47,13 @@ def test_check_type_bytes_fail():
         with pytest.raises(TypeError) as e:
             check_type_bytes(case)
         assert 'cannot be converted to a Byte value' in to_native(e.value)
+
+
+@pytest.mark.parametrize('value', (
+    '1' * 400,  # float() of this is inf, int(round(inf)) overflows
+    '1' * 400 + 'K',
+    '9' * 300 + 'Y',  # finite number that overflows once the unit is applied
+))
+def test_check_type_bytes_overflow(value):
+    with pytest.raises(TypeError, match='cannot be converted to a Byte value'):
+        check_type_bytes(value)
